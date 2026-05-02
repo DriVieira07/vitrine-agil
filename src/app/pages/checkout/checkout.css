@@ -1,0 +1,13 @@
+.checkout-card {
+  max-width: 620px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #1f2937;
+}

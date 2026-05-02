@@ -1,0 +1,27 @@
+<nav class="navbar navbar-dark bg-dark px-4 py-3">
+  <div class="w-100 d-flex align-items-center justify-content-between">
+    <!-- espaço vazio à esquerda -->
+    <div style="width: 120px"></div>
+
+    <!-- logo central -->
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" href="#">
+      <span class="logo-icon">🛍️</span>
+      <h2>Vitrine Ágil</h2>
+    </a>
+
+    <!-- carrinho -->
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-success px-3 py-3">
+        Carrinho: {{ (carrinho$ | async)?.length ?? 0 }} itens
+      </span>
+
+      <a routerLink="/checkout" class="btn btn-sm btn-primary px-3 py-2"
+        ><strong>Finalizar Pedido</strong></a
+      >
+
+      <button class="btn btn-sm btn-danger px-3 py-2" (click)="limparCarrinho()">
+        <strong>Esvaziar</strong>
+      </button>
+    </div>
+  </div>
+</nav>

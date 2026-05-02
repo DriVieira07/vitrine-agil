@@ -1,0 +1,39 @@
+<section class="container my-4">
+  <!--margin top e bottom (my) -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Vitrine de Produtos</h2>
+    <p class="text-muted">Explore produtos, veja detalhes e simule uma compra.</p>
+  </div>
+
+  @if (carregando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+      <p class="mt-2 text-muted">Buscando produtos...</p>
+    </div>
+  } @else {
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-6">
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          placeholder="Buscar produto..."
+          [formControl]="campoBusca"
+        />
+      </div>
+    </div>
+
+    @if (produtos.length === 0) {
+      <div class="alert alert-warning text-center">Nenhum produto encontrado.</div>
+    } @else {
+      <div class="row g-4">
+        @for (produto of produtosFiltrados; track produto.id) {
+          <div class="col-12 col-md-6 col-lg-3">
+            <app-card-produto [produto]="produto"></app-card-produto>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>
